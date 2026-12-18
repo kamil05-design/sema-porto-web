@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF8F5;
+  --background-soft: #F2EFE9;
+  --surface: #FFFFFF;
+  --sage: #6B8E78;
+  --sage-deep: #3F5A4A;
+  --sage-tint: #EAF0EC;
+  --foreground: #242926;
+  --foreground-muted: #5A635E;
 }
 
 @theme inline {
+  --color-cream: var(--background);
+  --color-cream-soft: var(--background-soft);
+  --color-surface: var(--surface);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-sage-tint: var(--sage-tint);
+  --color-ink: var(--foreground);
+  --color-ink-muted: var(--foreground-muted);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #EAF0EC;
+  color: #3F5A4A;
+}
+
+.card-editorial {
+  background-color: #FFFFFF;
+  box-shadow:
+    0 1px 2px rgba(36, 41, 38, 0.03),
+    0 10px 30px -10px rgba(36, 41, 38, 0.07);
+}
+
+.card-editorial-hover {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-editorial-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 12px rgba(36, 41, 38, 0.05),
+    0 18px 38px -12px rgba(63, 90, 74, 0.14);
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.18);
+  }
+}
+
+.animate-status-dot {
+  animation: gentle-pulse 2.4s ease-in-out infinite;
 }
